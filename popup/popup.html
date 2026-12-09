@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat Shrinker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="AI Chat Shrinker" class="logo" />
+        <div>
+          <h1>AI Chat Shrinker</h1>
+          <p id="site-status" class="subtitle">Checking active tab…</p>
+        </div>
+      </div>
+      <span id="stats-pill" class="stats-pill">0 / 0</span>
+    </header>
+
+    <section class="actions">
+      <button id="btn-collapse-all" class="btn btn-primary">Collapse all</button>
+      <button id="btn-expand-all" class="btn btn-secondary">Expand all</button>
+    </section>
+
+    <button id="btn-reset-chat" class="btn btn-ghost">Reset saved folds for this chat</button>
+
+    <section class="card">
+      <label class="toggle-row">
+        <span>
+          <strong>Enable on this site</strong>
+          <small id="current-host-label">Current website</small>
+        </span>
+        <input type="checkbox" id="toggle-site" checked />
+      </label>
+
+      <label class="toggle-row">
+        <span>
+          <strong>Remember folds across chats</strong>
+          <small>Keep collapsed answers saved per chat</small>
+        </span>
+        <input type="checkbox" id="toggle-remember" checked />
+      </label>
+
+      <label class="toggle-row">
+        <span>
+          <strong>Auto-fold older answers</strong>
+          <small>Keep only the newest reply expanded</small>
+        </span>
+        <input type="checkbox" id="toggle-autofold" />
+      </label>
+
+      <label class="toggle-row">
+        <span>
+          <strong>Floating quick-action bar</strong>
+          <small>Show Fold/Expand pill on chat page</small>
+        </span>
+        <input type="checkbox" id="toggle-floatbar" checked />
+      </label>
+
+      <div class="slider-row">
+        <div class="slider-header">
+          <strong>Preview length</strong>
+          <span id="preview-len-value">88 chars</span>
+        </div>
+        <input type="range" id="range-preview" min="40" max="150" step="4" value="88" />
+      </div>
+    </section>
+
+    <footer class="shortcuts">
+      <div class="shortcut-title">Keyboard Shortcuts</div>
+      <div class="shortcut-grid">
+        <span><kbd>Alt</kbd> + <kbd>S</kbd> Fold hovered/latest</span>
+        <span><kbd>Alt</kbd> + <kbd>C</kbd> Fold all</span>
+        <span><kbd>Alt</kbd> + <kbd>E</kbd> Expand all</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
