@@ -1,16 +1,31 @@
 # AI Chat Shrinker
 
-A Chrome extension that folds long assistant replies on supported AI chat websites and remembers each conversation’s fold state.
+A Chrome extension that folds long assistant replies on supported AI chat websites, making conversations easier to read and navigate.
+
+## Download
+
+**[Download the latest release](https://github.com/akash-312-cmd/ai-chat-shrinker/releases/latest)**
+
+1. Open the latest release.
+2. Scroll to the **Assets** section.
+3. Download the file named `ai-chat-shrinker-cws-2.4.0.zip` (or the equivalent ZIP in a newer release).
+4. Extract the downloaded ZIP.
+
+**Note:** Download the named extension ZIP under Assets, not GitHub's automatically generated "Source code" ZIP.
 
 ## Features
 
 - Fold or expand individual assistant replies.
-- Collapse or expand detected replies in a conversation.
-- Restore saved fold states after a reload.
-- Keep fold states separate between conversations.
-- Fold image-only and media-only assistant replies.
+- Collapse or expand all detected replies in a conversation.
+- Remember folded replies separately for each conversation.
+- Restore saved fold states after reloading the page.
+- Support image-only and media-only assistant replies.
+- Automatically fold older replies while keeping the newest reply expanded.
+- Adjust the collapsed preview length.
+- Enable or disable the floating quick-action bar.
+- Enable or disable the extension on individual websites.
 
-## Supported websites
+## Supported Websites
 
 - ChatGPT
 - Claude
@@ -18,24 +33,51 @@ A Chrome extension that folds long assistant replies on supported AI chat websit
 - DeepSeek
 - Perplexity
 
-## Install in Chrome
+## Installation
 
-1. Download the latest extension ZIP from the repository’s **Releases** page.
-2. Extract the ZIP to a folder on your computer.
-3. Open `chrome://extensions` in Chrome.
-4. Turn on **Developer mode**.
+AI Chat Shrinker is currently distributed through GitHub and requires manual installation.
+
+1. Download and extract the latest extension ZIP.
+2. Open Google Chrome.
+3. Navigate to `chrome://extensions`.
+4. Enable **Developer mode** using the toggle in the top-right corner.
 5. Click **Load unpacked**.
-6. Select the extracted folder that contains `manifest.json`.
+6. Select the extracted folder containing `manifest.json`.
+7. Open a supported AI chat website and start using the extension.
 
-To update, download and extract the newer release, then use **Reload** on the extension card or load the updated folder. Keep your existing extension installation when possible so Chrome can retain its stored preferences.
+## Keyboard Shortcuts
 
-## Project structure
+| Shortcut | Action |
+|---|---|
+| `Alt + S` | Fold or expand hovered/latest reply |
+| `Alt + C` | Collapse all replies |
+| `Alt + E` | Expand all replies |
 
-- `manifest.json` — Chrome extension manifest.
-- `src/` — content script, site adapters, and styles.
-- `popup/` — extension popup interface.
-- `icons/` — extension icons.
+## Updating
 
-## Version
+1. Download the latest release ZIP.
+2. Extract the new files.
+3. Replace the files in your existing extension folder.
+4. Open `chrome://extensions`.
+5. Click **Reload** on AI Chat Shrinker.
 
-2.4.0
+Keep the existing extension installation and folder location when updating to help preserve saved preferences and fold states.
+
+## Project Structure
+
+```text
+ai-chat-shrinker/
+├── icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+├── popup/
+│   ├── popup.html
+│   ├── popup.css
+│   └── popup.js
+├── src/
+│   ├── adapters.js
+│   ├── content.js
+│   └── styles.css
+├── manifest.json
+└── README.md
